@@ -1,0 +1,1 @@
+<#if currState == ((prevState)!"") || !currState?matches("[0-9]+([.][0-9]+)?") || currState?number == 0>##no_notification##<#else><#assign level="error"><#assign kod = currState?number?string("0")>kod ${kod}<#if dict??>: ${dict(4, kod)?keep_before(" - POTWIERDZONE")}</#if></#if>

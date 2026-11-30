@@ -40,6 +40,10 @@ ws:
   haier:
     broadcast:
       interval: ${WS_HAIER_BS_INT:5000}
+  pv:
+    broadcast:
+      # snapshot falownika FoxESS (dane z chmury zmieniają się co 5 min)
+      interval: ${WS_PV_BS_INT:15000}
   replay:
     window-minutes: ${WS_REPLAY_WINDOW_MIN:20}
     margin-seconds: ${WS_REPLAY_MARGIN_SEC:120}

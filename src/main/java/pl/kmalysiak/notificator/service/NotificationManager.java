@@ -39,7 +39,7 @@ public class NotificationManager {
             notificationService.sendMessageWsChannel(session, nd);
         }
         // 0 sesji = wszystkie urządzenia offline -> treść dojdzie retransmisją po wybudzeniu (WSMON WAKE)
-        WsMon.LOG.info("[WSMON] NOTIFY \"{}: {}\" ts={} -> {} sesji WS", nd.entityFriendlyName(), nd.msg(), nd.timestamp(), sessions.size());
+        WsMon.LOG.info("[WSMON] NOTIFY \"{}: {}\" level={} ts={} -> {} sesji WS", nd.entityFriendlyName(), nd.msg(), nd.level(), nd.timestamp(), sessions.size());
     }
 
 //    public void sendMsgToUser(String userUid, NotificationData nd) {

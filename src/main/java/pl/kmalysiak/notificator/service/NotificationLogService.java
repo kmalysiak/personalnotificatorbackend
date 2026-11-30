@@ -47,6 +47,7 @@ public class NotificationLogService {
         ent.setRawTimestamp(nd.timestamp());
         ent.setEntityFriendlyName(nd.entityFriendlyName());
         ent.setType(nd.type());
+        ent.setPriority(nd.level());
         ent.setTimestamp(epochSecondsToLocalDateTime(nd.timestamp()));
         repo.save(ent);
         repo.trimTo500();
@@ -57,7 +58,7 @@ public class NotificationLogService {
     // więc świadomie wysyłamy "z zapasem" zamiast precyzyjnie liczyć co realnie przegapił.
     public List<NotificationData> getRecentSince(LocalDateTime since) {
         return repo.findByTimestampAfterOrderByTimestampAsc(since).stream()
-                .map(e -> new NotificationData(e.getEntityFriendlyName(), e.getType(), e.getMsg(), e.getRawTimestamp()))
+                .map(e -> new NotificationData(e.getEntityFriendlyName(), e.getType(), e.getMsg(), e.getRawTimestamp(), e.getPriority()))
                 .collect(Collectors.toList());
     }
 
