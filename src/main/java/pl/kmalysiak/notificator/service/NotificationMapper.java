@@ -19,7 +19,7 @@ import pl.kmalysiak.notificator.repo.DictionaryRepo;
 import pl.kmalysiak.notificator.repo.NotificationTemplateRepo;
 import pl.kmalysiak.notificator.utils.TimeZoneUtils;
 
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 import java.io.StringReader;
 import java.io.StringWriter;
 import java.util.List;

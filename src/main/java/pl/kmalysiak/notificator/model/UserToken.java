@@ -5,8 +5,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import javax.annotation.Nonnegative;
-import javax.annotation.Nullable;
 import java.time.LocalDateTime;
 
 @Entity

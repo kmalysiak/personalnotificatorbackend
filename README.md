@@ -34,12 +34,12 @@ NotificationManager
 
 | Layer | Technology |
 |---|---|
-| Framework | Spring Boot 3.2.5, Java 21 |
+| Framework | Spring Boot 4.2.1, Java 25 |
 | Real-time | Spring WebSocket |
 | Messaging | Spring AMQP / RabbitMQ |
 | Database | PostgreSQL + Spring Data JPA |
-| Push notifications | Firebase Admin SDK 9.4.1 |
-| Templating | FreeMarker 2.3.34 |
+| Push notifications | Firebase Admin SDK 9.12.0 |
+| Templating | FreeMarker 2.3.35 |
 | Auth | Firebase JWT verification |
 | Container | Docker, Jib Maven Plugin |
 
@@ -206,7 +206,9 @@ Logs are written to `/app/logs/` with 7-day rolling retention.
 ./mvnw jib:build
 ```
 
-Requires Java 21.
+Requires JDK 25 (`JAVA_HOME`). Use the bundled wrapper: Maven older than 3.6.3 cannot build this project.
+
+> `package` also runs Jib and pushes the image to `$DOCKER_REGISTRY`. Add `-Djib.skip=true` to build only the JAR.
 
 ---
 

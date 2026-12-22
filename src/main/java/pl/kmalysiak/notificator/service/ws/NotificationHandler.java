@@ -1,6 +1,5 @@
 package pl.kmalysiak.notificator.service.ws;
 
-import com.fasterxml.jackson.databind.JsonNode;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -16,6 +15,7 @@ import pl.kmalysiak.notificator.service.NotificationLogService;
 import pl.kmalysiak.notificator.service.UserTokenService;
 import pl.kmalysiak.notificator.utils.CustomObjectMapper;
 import pl.kmalysiak.notificator.utils.TimeZoneUtils;
+import tools.jackson.databind.JsonNode;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
@@ -91,7 +91,7 @@ public class NotificationHandler extends TextWebSocketHandler {
         sessionRegistry.touch(session);
 
         JsonNode json = CustomObjectMapper.readTree(message.getPayload());
-        String type = json.get("type").asText();
+        String type = json.get("type").asString();
 
         if (type.equals("get_number")) {// klient wysyła: {"type":"get_number"}
 
@@ -99,7 +99,7 @@ public class NotificationHandler extends TextWebSocketHandler {
             WebSocketSession registered = sessionRegistry.get(session.getId());
             sendMessage(registered != null ? registered : session, Map.of("type", "number", "value", number));
         } else if (type.equals("pong")) {// klient wysyła: {"type":"pong","lastSeen":"<epoch sekundy>"}
-            String lastSeen = json.get("lastSeen").asText();
+            String lastSeen = json.get("lastSeen").asString();
             // pojedyncze pongi nie są logowane (co 10 s) — liczba pongów per sesja jest w WSMON STATUS
             userTokenService.onPong(WsSessionUtil.getUserTokenId(session), lastSeen);
         } else {

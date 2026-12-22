@@ -1,7 +1,6 @@
 package pl.kmalysiak.notificator.service;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.type.TypeReference;
 import com.google.firebase.messaging.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -9,6 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.socket.WebSocketSession;
 import pl.kmalysiak.notificator.model.NotificationData;
 import pl.kmalysiak.notificator.service.ws.NotificationHandler;
+import pl.kmalysiak.notificator.utils.CustomObjectMapper;
 
 import java.io.IOException;
 import java.util.Map;
@@ -18,13 +18,12 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class NotificationService {
 
-    private final ObjectMapper mapper = new ObjectMapper();
     private final NotificationHandler handler;
 
     public void sendMessage(String fcmToken, NotificationData nd, String colapseKey, long ttl) {
 
         // konwertuj nd do Map<String, String> — FCM data payload wymaga String wartości
-        Map<String, String> dataMap = mapper.convertValue(nd, new TypeReference<>() {
+        Map<String, String> dataMap = CustomObjectMapper.get().convertValue(nd, new TypeReference<>() {
         });
 
         AndroidConfig.Builder acb = AndroidConfig.builder()
@@ -68,7 +67,7 @@ public class NotificationService {
 
 
     public void sendMessageWsChannel(WebSocketSession session, NotificationData nd) {
-        Map<String, String> dataMap = mapper.convertValue(nd, new TypeReference<>() {});
+        Map<String, String> dataMap = CustomObjectMapper.get().convertValue(nd, new TypeReference<>() {});
         try {
             handler.sendMessage(session, dataMap);
         } catch (IOException e) {

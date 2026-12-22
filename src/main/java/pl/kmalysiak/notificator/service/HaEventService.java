@@ -1,8 +1,7 @@
 package pl.kmalysiak.notificator.service;
 
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.type.TypeReference;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,7 +19,6 @@ import java.util.Optional;
 @Service
 @RequiredArgsConstructor
 public class HaEventService {
-    private static final ObjectMapper mapper = new ObjectMapper();
     private final HaEntityRepo repo;
 
     public static String addValue(String jsonColumn, String newValue, int maxSize) {
@@ -30,7 +28,7 @@ public class HaEventService {
             if (jsonColumn == null || jsonColumn.isEmpty()) {
                 list = new ArrayList<>();
             } else {
-                list = mapper.readValue(jsonColumn, new TypeReference<List<String>>() {
+                list = CustomObjectMapper.get().readValue(jsonColumn, new TypeReference<List<String>>() {
                 });
             }
         } catch (Exception e) {
@@ -46,11 +44,7 @@ public class HaEventService {
             list.remove(0); // remove oldest
         }
 
-        try {
-            return mapper.writeValueAsString(list);
-        } catch (Exception e) {
-            throw new RuntimeException("Failed to serialize JSON list", e);
-        }
+        return CustomObjectMapper.writeValueAsString(list);
     }
 
     @Transactional

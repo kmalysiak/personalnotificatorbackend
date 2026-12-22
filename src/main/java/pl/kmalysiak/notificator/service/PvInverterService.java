@@ -1,6 +1,6 @@
 package pl.kmalysiak.notificator.service;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -196,7 +196,7 @@ public class PvInverterService {
             JsonNode history = CustomObjectMapper.readTree(entity.getPayload());
             if (!history.isArray() || history.isEmpty()) return null;
             JsonNode last = history.get(history.size() - 1);
-            JsonNode event = last.isTextual() ? CustomObjectMapper.readTree(last.asText()) : last;
+            JsonNode event = last.isString() ? CustomObjectMapper.readTree(last.asString()) : last;
             JsonNode attrs = event.get("attributes");
             return attrs == null || attrs.isNull() ? null : attrs;
         } catch (Exception e) {
@@ -208,7 +208,10 @@ public class PvInverterService {
     private static String attrText(JsonNode attrs, String name) {
         if (attrs == null) return null;
         JsonNode node = attrs.get(name);
-        return node == null || node.isNull() || node.asText().isBlank() ? null : node.asText();
+        if (node == null || node.isNull()) return null;
+        // wartość domyślna, bo asString() na obiekcie/tablicy rzuca wyjątek, a snapshot ma wyjść mimo to
+        String text = node.asString("");
+        return text.isBlank() ? null : text;
     }
 
     private static BigDecimal firstNonNull(BigDecimal a, BigDecimal b) {

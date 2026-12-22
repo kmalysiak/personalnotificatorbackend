@@ -142,4 +142,25 @@ class PvInverterServiceTest {
         PvInverterService.applyRunningState(dto, state);
         return dto.getRunningStateLevel();
     }
+
+    @Test
+    void unusualAttributesDoNotBreakSnapshot() {
+        HaEntity inverter = entity(ENTITY_INVERTER, "on-line", null);
+        // wpis historii jako obiekt (nie tekst), wartości: liczba, null, pusty tekst, obiekt
+        inverter.setPayload("[{\"attributes\":{\"deviceType\":8,\"masterVersion\":null,\"managerVersion\":\" \",\"slaveVersion\":{\"a\":1}}}]");
+        HaEntity update = entity(ENTITY_CLOUD_UPDATE, "on", null);
+        update.setPayload("{zepsute");
+        when(repo.findByEntityIdIn(anyList())).thenReturn(List.of(inverter, update));
+
+        PvInverterDto dto = service.getPvData();
+
+        assertEquals("8", dto.getDeviceType());
+        assertNull(dto.getMasterVersion());
+        assertNull(dto.getManagerVersion());
+        assertNull(dto.getSlaveVersion());
+        assertNull(dto.getLastCloudSync());
+        assertTrue(dto.getInverterOnline());
+        assertTrue(dto.getIntegrationUpdateAvailable());
+        assertNull(dto.getIntegrationVersion());
+    }
 }
